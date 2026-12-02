@@ -1,0 +1,74 @@
+
+> blanc-ai-native-demo@0.1.0 verify
+> node scripts/verify.mjs
+
+
+=== verify: lint (npm run lint) ===
+
+> blanc-ai-native-demo@0.1.0 lint
+> astro check
+
+00:40:26 [content] Syncing content
+00:40:26 [content] Synced content
+00:40:26 [types] Generated 35ms
+00:40:26 [check] Getting diagnostics for Astro files in /Users/ageno/.openmausbot/task-workspaces/c2946b5a-7c09-4fc3-b67a-d988c7a4fd5d/5e841d05-a9d4-414e-ba44-ba129d705bcc/blanc-ai-native-demo...
+Result (9 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+
+=== verify: build (npm run build) ===
+
+> blanc-ai-native-demo@0.1.0 build
+> astro build
+
+00:40:27 [content] Syncing content
+00:40:27 [content] Synced content
+00:40:27 [types] Generated 11ms
+00:40:27 [build] output: "static"
+00:40:27 [build] mode: "static"
+00:40:27 [build] directory: /Users/ageno/.openmausbot/task-workspaces/c2946b5a-7c09-4fc3-b67a-d988c7a4fd5d/5e841d05-a9d4-414e-ba44-ba129d705bcc/blanc-ai-native-demo/dist/
+00:40:27 [build] Collecting build info...
+00:40:27 [build] ✓ Completed in 21ms.
+00:40:27 [build] Building static entrypoints...
+/*! 🌼 daisyUI 5.8.3 */
+00:40:28 [vite] ✓ built in 258ms
+00:40:28 [build] ✓ Completed in 269ms.
+
+ building client (vite) 
+00:40:28 [vite] transforming...
+00:40:28 [vite] ✓ 83 modules transformed.
+00:40:28 [vite] rendering chunks...
+00:40:28 [vite] computing gzip size...
+00:40:28 [vite] dist/_astro/index.BlxyVfk6.js         12.88 kB │ gzip:  4.57 kB
+00:40:28 [vite] dist/_astro/RadixDialog.B8qty99Y.js   42.03 kB │ gzip: 14.43 kB
+00:40:28 [vite] dist/_astro/client.DiNbHLT9.js       211.33 kB │ gzip: 66.05 kB
+00:40:28 [vite] ✓ built in 241ms
+
+ generating static routes 
+00:40:28 ▶ src/pages/index.astro
+00:40:28   └─ /index.html (+6ms) 
+00:40:28 ✓ Completed in 19ms.
+
+00:40:28 [build] 1 page(s) built in 556ms
+00:40:28 [build] Complete!
+
+=== verify: test (npm run test) ===
+
+> blanc-ai-native-demo@0.1.0 test
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/prototype.spec.mjs:10:1 › DaisyUI + Radix: zrzuty, axe 0 naruszeń, dialog Escape (5.7s)
+  ✓  2 tests/prototype.spec.mjs:74:1 › menu mobilne działa bez przepełnienia na 320 i 375 px (210ms)
+
+  2 passed (7.2s)
+
+=== verify summary ===
+PASS  lint  (exit 0, 1.4s)
+PASS  build  (exit 0, 1.0s)
+PASS  test  (exit 0, 7.5s)
+VERIFY: PASS

@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import RadixDialog from '../components/RadixDialog';
+const theme = 'blanc';
+---
+<html lang="pl" data-theme={theme} data-variant="daisy">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>DaisyUI + Radix · {theme === 'blanc' ? 'Blanc' : 'Northfield'} · NIEPRODUKCYJNE</title></head>
+  <body><div class="site-shell">
+    <header class="container topbar"><a class="brand" data-brand href="/">BLANC</a><nav class="nav" aria-label="Główna nawigacja"><button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-navigation">Menu</button><div class="nav-links" id="mobile-navigation" data-open="false"><a href="#oferta">Oferta</a><a href="#metoda">Metoda</a></div><button class="theme-toggle" type="button" data-theme-toggle aria-label="Zmień motyw">◐ Motyw</button></nav></header>
+    <main class="container"><section class="intro"><div class="eyebrow">DaisyUI + Radix</div><h1>Budujemy rzeczy, które zostają.</h1><p>Mały, spokojny system dla zespołów, które chcą myśleć jasno i działać odważnie. Ten sam komponent, dwa języki marki.</p><div class="actions"><RadixDialog client:load /><a class="ds-btn ds-btn-ghost" href="#oferta">Zobacz ofertę →</a></div></section>
+      <section id="oferta" class="offers" aria-label="Oferta"><article class="offer"><span class="eyebrow">01 / Start</span><h2>Fundament</h2><p>Porządkujemy kierunek, język i pierwsze decyzje produktu.</p><strong class="price">od 4 800 zł</strong></article><article class="offer"><span class="eyebrow">02 / Scale</span><h2>System</h2><p>Łączymy komponenty, dane i proces w jeden rytm pracy.</p><strong class="price">od 12 000 zł</strong></article><article class="offer"><span class="eyebrow">03 / Care</span><h2>Partnerstwo</h2><p>Zostajemy blisko, kiedy produkt rośnie i zmienia kształt.</p><strong class="price">na zapytanie</strong></article></section>
+    </main><footer class="container footer"><span id="metoda">NIEPRODUKCYJNY prototyp G1/G2 · HTML + DaisyUI, wyspa Radix</span></footer>
+  </div><script type="module">
+    const requestedTheme = new URLSearchParams(location.search).get('theme');
+    if (requestedTheme === 'northfield') { document.documentElement.dataset.theme = 'northfield'; const brand = document.querySelector('[data-brand]'); if (brand) brand.textContent = 'NORTHFIELD'; }
+    document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'blanc' ? 'northfield' : 'blanc'; const u = new URL(location.href); u.searchParams.set('theme', next); location.href = u.toString(); });
+    const menuToggle = document.querySelector('[data-menu-toggle]');
+    const menu = document.querySelector('#mobile-navigation');
+    menuToggle?.addEventListener('click', () => {
+      const open = menu?.getAttribute('data-open') === 'true';
+      menu?.setAttribute('data-open', String(!open));
+      menuToggle.setAttribute('aria-expanded', String(!open));
+    });
+    menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menu?.setAttribute('data-open', 'false');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+    }));
+  </script></body>
+</html>
