@@ -23,8 +23,13 @@ const server = http.createServer((request, response) => {
     return;
   }
 
+  // Katalog /ageno/blog/ -> ageno/blog/index.html (jak GitHub Pages). Dopiero
+  // gdy nie ma takiego pliku, wracamy do index.html (fallback SPA dla prototypu).
+  const indexPath = path.join(filePath, 'index.html');
   fs.stat(filePath, (error, stats) => {
-    const target = !error && stats.isFile() ? filePath : path.join(root, 'index.html');
+    const isFile = !error && stats.isFile();
+    const isDirIndex = !isFile && fs.existsSync(indexPath);
+    const target = isFile ? filePath : isDirIndex ? indexPath : path.join(root, 'index.html');
     fs.readFile(target, (readError, data) => {
       if (readError) {
         response.writeHead(500);

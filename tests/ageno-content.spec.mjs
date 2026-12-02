@@ -29,7 +29,8 @@ for (const route of routes) {
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
     await expect(page.locator('h1').first()).toBeVisible();
-    await expect(page.locator('main')).not.toBeEmpty();
+    // Pozytywna asercja: trasa musi zwrócić własną treść, a nie fallback prototypu.
+    await expect(page.locator('main .ageno-content, main .ageno-list')).toHaveCount(1);
     await expect(page.locator('article.ageno-content style')).toHaveCount(0);
   });
 }
