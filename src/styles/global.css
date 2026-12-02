@@ -44,7 +44,6 @@ h1 { margin: 0 0 32px; font-size: 48px; line-height: 64px; letter-spacing:-.065e
 .step-grid li { min-width: 0; }
 .case-studies { grid-template-columns: repeat(2, 1fr); padding-bottom: 0; }
 .case-studies .offer { min-height: 0; }
-.todo-confirm { color: var(--accent-text) !important; font-size: .85rem; line-height: 32px !important; }
 .contact { max-width: 760px; }
 .contact-link { font-weight: 800; text-underline-offset: 4px; }
 .price { margin-top:auto; padding-top: 24px; font-weight:800; }
