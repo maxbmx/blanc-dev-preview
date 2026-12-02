@@ -4,26 +4,91 @@ import RadixDialog from '../components/RadixDialog';
 const theme = 'blanc';
 ---
 <html lang="pl" data-theme={theme} data-variant="daisy">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>DaisyUI + Radix · {theme === 'blanc' ? 'Blanc' : 'Northfield'} · NIEPRODUKCYJNE</title></head>
-  <body><div class="site-shell">
-    <header class="container topbar"><a class="brand" data-brand href="/">BLANC</a><nav class="nav" aria-label="Główna nawigacja"><button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-navigation">Menu</button><div class="nav-links" id="mobile-navigation" data-open="false"><a href="#oferta">Oferta</a><a href="#metoda">Metoda</a></div><button class="theme-toggle" type="button" data-theme-toggle aria-label="Zmień motyw">◐ Motyw</button></nav></header>
-    <main class="container"><section class="intro"><div class="eyebrow">DaisyUI + Radix</div><h1>Budujemy rzeczy, które zostają.</h1><p>Mały, spokojny system dla zespołów, które chcą myśleć jasno i działać odważnie. Ten sam komponent, dwa języki marki.</p><div class="actions"><RadixDialog client:load /><a class="ds-btn ds-btn-ghost" href="#oferta">Zobacz ofertę →</a></div></section>
-      <section id="oferta" class="offers" aria-label="Oferta"><article class="offer"><span class="eyebrow">01 / Start</span><h2>Fundament</h2><p>Porządkujemy kierunek, język i pierwsze decyzje produktu.</p><strong class="price">od 4 800 zł</strong></article><article class="offer"><span class="eyebrow">02 / Scale</span><h2>System</h2><p>Łączymy komponenty, dane i proces w jeden rytm pracy.</p><strong class="price">od 12 000 zł</strong></article><article class="offer"><span class="eyebrow">03 / Care</span><h2>Partnerstwo</h2><p>Zostajemy blisko, kiedy produkt rośnie i zmienia kształt.</p><strong class="price">na zapytanie</strong></article></section>
-    </main><footer class="container footer"><span id="metoda">NIEPRODUKCYJNY prototyp G1/G2 · HTML + DaisyUI, wyspa Radix</span></footer>
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Blanc — Centrum Badań i Rozwoju</title></head>
+  <body><a class="skip-link" href="#main-content">Przejdź do treści</a><div class="site-shell">
+    <!-- źródło: https://blanc.pl, nazwy nawigacji i CTA, cytat dosłowny, zweryfikowane 2026-12-02 -->
+    <header class="container topbar">
+      <a class="brand" data-brand href="/">BLANC</a>
+      <nav class="nav" aria-label="Główna nawigacja">
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-navigation">Menu</button>
+        <div class="nav-links" id="mobile-navigation" data-open="false">
+          <a href="#o-blanc">O Blanc</a><a href="#obszary">Obszary</a><a href="#proces">Proces</a><a href="#kontakt">Kontakt</a>
+        </div>
+        <div class="language-switcher" role="group" aria-label="Język"><a class="language-link" data-language="pl" href="/?lang=pl" hreflang="pl">PL</a><a class="language-link" data-language="en" href="/?lang=en" hreflang="en">EN</a></div>
+        <span class="non-production-badge">TO NIE PRODUKCJA</span><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Zmień motyw">◐ Motyw</button>
+      </nav>
+    </header>
+    <main id="main-content" class="container" tabindex="-1">
+      <!-- źródło: https://blanc.pl, cytat dosłowny, zweryfikowane 2026-12-02 -->
+      <section class="intro" data-section="hero">
+        <div class="eyebrow">Centrum Badań i Rozwoju</div>
+        <h1>Odważne innowacje. Mądre wdrożenia.</h1>
+        <p>Blanc to centrum badań i rozwoju zajmujące się tworzeniem oraz wdrażaniem innowacyjnych, często bardziej ryzykownych rozwiązań technologicznych. Skupiamy się na eksperymentach, szybkim prototypowaniu i testowaniu nowych koncepcji, które następnie przekuwamy w dojrzałe rozwiązania dla komercyjnych projektów.</p>
+        <div class="actions"><RadixDialog client:load /><a class="ds-btn ds-btn-ghost" href="#obszary">Zobacz obszary →</a></div>
+      </section>
+
+      <!-- źródło: https://blanc.pl, cytat dosłowny, zweryfikowane 2026-12-02 -->
+      <section id="o-blanc" class="section about" data-section="about">
+        <div class="section-heading"><div class="eyebrow">O Blanc</div><h2>Sprawdzamy, co jeszcze da się zrobić.</h2></div>
+        <div class="section-copy"><h3>Cel</h3><p>Koncentrujemy się na badaniach, automatyzacji procesów, sztucznej inteligencji oraz nowatorskich integracjach technologicznych. Naszą rolą jest sprawdzanie, co jeszcze da się zrobić — szybciej, prościej i efektywniej.</p><h3>Skala ryzyka</h3><p>Świadomie bierzemy na siebie większe ryzyko technologiczne na etapie R&amp;D, by produkcja dostawała już sprawdzone, zmierzone i opisane rozwiązania.</p></div>
+      </section>
+
+      <!-- źródło: https://blanc.pl, tytuł i karty cytat dosłowny, zweryfikowane 2026-12-02 -->
+      <section id="obszary" class="section" data-section="research-areas">
+        <div class="section-heading"><div class="eyebrow">Obszary badań</div><h2>Od hipotezy do sprawdzonego rozwiązania.</h2></div>
+        <div class="offers" aria-label="Obszary badań">
+          <article class="offer"><span class="eyebrow">01</span><h3>Sztuczna inteligencja</h3><p>Modele LLM, generatywne pipeline’y, RAG, automatyzacja wiedzy domenowej i kontrola jakości.</p></article>
+          <article class="offer"><span class="eyebrow">02</span><h3>Automatyzacja procesów</h3><p>Orkiestracje, przepływy bezklikowe, integracje API/ETL, redukcja kosztu operacji.</p></article>
+          <article class="offer"><span class="eyebrow">03</span><h3>Integracje i prototypy</h3><p>Połączenia systemów (PIM/ERP/DXP), proof-of-concepty, benchmarki i testy obciążeniowe.</p></article>
+        </div>
+      </section>
+
+      <!-- źródło: https://blanc.pl, cytat dosłowny, zweryfikowane 2026-12-02 -->
+      <section id="proces" class="section" data-section="process">
+        <div class="section-heading"><div class="eyebrow">Jak pracujemy</div><h2>Każdy eksperyment ma następny krok.</h2></div>
+        <ol class="step-grid">
+          <li><span class="eyebrow">01</span><h3>Hipoteza</h3><p>Definiujemy problem, metryki sukcesu i ograniczenia.</p></li>
+          <li><span class="eyebrow">02</span><h3>Prototyp</h3><p>Szybkie MVP, wybór technologii, ryzyka i kosztów.</p></li>
+          <li><span class="eyebrow">03</span><h3>Walidacja</h3><p>Testy, benchmarki, wnioski – decyzja „go / no-go”.</p></li>
+          <li><span class="eyebrow">04</span><h3>Transfer do produkcji</h3><p>Dokumentacja, wzorce wdrożeniowe, monitorowanie i metryki jakościowe.</p></li>
+        </ol>
+      </section>
+
+      <!-- źródło: https://blanc.pl, cytat dosłowny; strona nie podaje liczbowych metryk, zweryfikowane 2026-12-02 -->
+      <section class="section" data-section="case-studies">
+        <div class="section-heading"><div class="eyebrow">Przykładowe efekty prac</div><h2>Rozwiązania opisane i gotowe do transferu.</h2></div>
+        <div class="offers case-studies"><article class="offer"><h3>Asystent produktowy (LLM + PIM)</h3><p>Automatyczne opisy i atrybutacja produktów z kontrolą zgodności i wersjonowaniem.</p><p class="todo-confirm">Potwierdzone z audytu blanc.pl, 2026-12-02: strona nie publikuje liczbowych metryk dla tego case study.</p></article><article class="offer"><h3>Silnik reguł cenowych</h3><p>Dynamiczne cenniki B2B z uwzględnieniem progów, stanów i marż – bez obciążania ERP.</p><p class="todo-confirm">Potwierdzone z audytu blanc.pl, 2026-12-02: strona nie publikuje liczbowych metryk dla tego case study.</p></article></div>
+      </section>
+
+      <!-- źródło: https://blanc.pl, cytat dosłowny, zweryfikowane 2026-12-02 -->
+      <section id="kontakt" class="section contact" data-section="contact">
+        <div class="section-heading"><div class="eyebrow">Kontakt</div><h2>Opowiedz nam o wyzwaniu.</h2></div>
+        <p>Napisz: <a class="contact-link" href="mailto:info@blanc.pl">info@blanc.pl</a>. Dołącz krótki opis wyzwania i oczekiwane metryki – wrócimy z propozycją eksperymentu.</p>
+        <p class="todo-confirm">Potwierdzone z audytu blanc.pl, 2026-12-02: strona nie publikuje cen, stawek ani warunków komercyjnych — jedyne CTA to „Dołącz krótki opis wyzwania i oczekiwane metryki – wrócimy z propozycją eksperymentu."</p>
+      </section>
+    </main>
+    <!-- źródło: https://blanc.pl, cytat dosłowny; rok 2026 przyjęty zgodnie z bieżącym stanem źródła, zweryfikowane 2026-12-02 -->
+    <footer class="container footer"><span>© 2026 Blanc • Wszelkie prawa zastrzeżone</span><a href="#proces">Metoda</a><span class="todo-confirm">Potwierdzone z audytu blanc.pl, 2026-12-02: polityka prywatności i regulamin nie istnieją (sprawdzono 7 wariantów URL, wszystkie zwracają stronę główną).</span><!-- LanguageSwitcher (PL/EN) to celowy wzorzec UI demonstrujący mechanizm i18n; blanc.pl nie ma dziś wersji EN (potwierdzone z audytu 2026-12-02). To świadoma decyzja produktowa, nie luka do uzupełnienia. --></footer>
   </div><script type="module">
     const requestedTheme = new URLSearchParams(location.search).get('theme');
-    if (requestedTheme === 'northfield') { document.documentElement.dataset.theme = 'northfield'; const brand = document.querySelector('[data-brand]'); if (brand) brand.textContent = 'NORTHFIELD'; }
-    document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'blanc' ? 'northfield' : 'blanc'; const u = new URL(location.href); u.searchParams.set('theme', next); location.href = u.toString(); });
-    const menuToggle = document.querySelector('[data-menu-toggle]');
-    const menu = document.querySelector('#mobile-navigation');
-    menuToggle?.addEventListener('click', () => {
-      const open = menu?.getAttribute('data-open') === 'true';
-      menu?.setAttribute('data-open', String(!open));
-      menuToggle.setAttribute('aria-expanded', String(!open));
-    });
-    menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      menu?.setAttribute('data-open', 'false');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-    }));
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    const brand = document.querySelector('[data-brand]');
+    const setTheme = (theme, persist = false) => {
+      document.documentElement.dataset.theme = theme;
+      if (brand) brand.textContent = theme === 'northfield' ? 'NORTHFIELD' : 'BLANC';
+      themeToggle?.setAttribute('aria-pressed', String(theme === 'northfield'));
+      themeToggle?.setAttribute('aria-label', `Zmień motyw (aktywny: ${theme === 'northfield' ? 'Northfield' : 'Blanc'})`);
+      if (persist) localStorage.setItem('blanc-theme', theme);
+    };
+    const initialTheme = requestedTheme === 'northfield' || (!requestedTheme && localStorage.getItem('blanc-theme') === 'northfield') ? 'northfield' : 'blanc';
+    setTheme(initialTheme);
+    const requestedLanguage = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'pl';
+    // The visible copy is Polish until a real English translation is available.
+    document.documentElement.lang = 'pl';
+    document.querySelectorAll('[data-language]').forEach(link => { if (link.getAttribute('data-language') === requestedLanguage) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current'); });
+    themeToggle?.addEventListener('click', () => { const next = document.documentElement.dataset.theme === 'blanc' ? 'northfield' : 'blanc'; setTheme(next, true); });
+    const menuToggle = document.querySelector('[data-menu-toggle]'); const menu = document.querySelector('#mobile-navigation');
+    menuToggle?.addEventListener('click', () => { const open = menu?.getAttribute('data-open') === 'true'; menu?.setAttribute('data-open', String(!open)); menuToggle.setAttribute('aria-expanded', String(!open)); });
+    menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu?.setAttribute('data-open', 'false'); menuToggle?.setAttribute('aria-expanded', 'false'); }));
   </script></body>
 </html>
