@@ -1,0 +1,20 @@
+---
+import AgenoPage from '../../../layouts/AgenoPage.astro';
+import pages from '../../../data/ageno/pages.json';
+import posts from '../../../data/ageno/posts.json';
+
+const blog = pages.find((p) => p.slug === 'blog');
+if (!blog) throw new Error('ageno: brak strony blog w src/data/ageno/pages.json');
+---
+<AgenoPage title={blog.title}>
+  <h1>{blog.title}</h1>
+  <ul class="ageno-list">
+    {posts.map((post) => (
+      <li>
+        <span class="ageno-date">{post.date}</span>
+        <h2><a href={`/ageno/blog/${post.slug}/`}>{post.title}</a></h2>
+        <p>{post.excerpt}</p>
+      </li>
+    ))}
+  </ul>
+</AgenoPage>

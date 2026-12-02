@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import '../styles/ageno.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const nav = [
+  ['/ageno/', 'Strona główna'],
+  ['/ageno/oferta/', 'Oferta'],
+  ['/ageno/o-nas/', 'O nas'],
+  ['/ageno/blog/', 'Blog'],
+  ['/ageno/kontakt/', 'Kontakt'],
+];
+---
+<html lang="pl" data-theme="blanc" data-variant="daisy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} · ageno.pl · staging dev.blanc.pl</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="container topbar">
+        <a class="brand" href="/ageno/">AGENO</a>
+        <nav class="nav" aria-label="Główna nawigacja">
+          <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-navigation">Menu</button>
+          <div class="nav-links" id="mobile-navigation" data-open="false">
+            {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+          </div>
+        </nav>
+      </header>
+      <main class="container ageno-main">
+        <slot />
+      </main>
+      <footer class="container footer">
+        <span>Treść ageno.pl na stagingu dev.blanc.pl · nieprodukcyjny podgląd prototypu</span>
+      </footer>
+    </div>
+    <script>
+      const menuToggle = document.querySelector('[data-menu-toggle]');
+      const menu = document.querySelector('#mobile-navigation');
+      menuToggle?.addEventListener('click', () => {
+        const open = menu?.getAttribute('data-open') === 'true';
+        menu?.setAttribute('data-open', String(!open));
+        menuToggle.setAttribute('aria-expanded', String(!open));
+      });
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,15 @@
+---
+import AgenoPage from '../../../layouts/AgenoPage.astro';
+import posts from '../../../data/ageno/posts.json';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+---
+<AgenoPage title={post.title} description={post.excerpt}>
+  <p class="ageno-date">{post.date}</p>
+  <h1>{post.title}</h1>
+  <article class="ageno-content" set:html={post.html} />
+</AgenoPage>

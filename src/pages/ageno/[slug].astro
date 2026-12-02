@@ -1,0 +1,16 @@
+---
+import AgenoPage from '../../layouts/AgenoPage.astro';
+import pages from '../../data/ageno/pages.json';
+
+// Wszystkie strony poziomu głównego oprócz strony głównej (/ageno/) i bloga (/ageno/blog/).
+export function getStaticPaths() {
+  return pages
+    .filter((p) => p.slug !== 'strona-glowna' && p.slug !== 'blog')
+    .map((p) => ({ params: { slug: p.slug }, props: { page: p } }));
+}
+
+const { page } = Astro.props;
+---
+<AgenoPage title={page.title}>
+  <article class="ageno-content" set:html={page.html} />
+</AgenoPage>
