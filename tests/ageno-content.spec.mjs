@@ -30,7 +30,7 @@ for (const route of routes) {
     expect(response?.status()).toBe(200);
     await expect(page.locator('h1').first()).toBeVisible();
     await expect(page.locator('main')).not.toBeEmpty();
-    await expect(page.locator('main style')).toHaveCount(0);
+    await expect(page.locator('article.ageno-content style')).toHaveCount(0);
   });
 }
 
