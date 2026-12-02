@@ -58,10 +58,11 @@ def resolve_blocks(markup, depth=0):
 
 
 def clean(markup, page_map, post_map):
+    # Bloki najpierw, żeby ich <style>/<script> też zostały usunięte.
+    markup = resolve_blocks(markup)
     markup = re.sub(r'<style\b[^>]*>.*?</style>', '', markup, flags=re.S | re.I)
     markup = re.sub(r'<script\b[^>]*>.*?</script>', '', markup, flags=re.S | re.I)
     markup = re.sub(r'<!--\s*/?wp:.*?-->', '', markup, flags=re.S)
-    markup = resolve_blocks(markup)
     markup, dropped = re.subn(SHORTCODE, '', markup)
     STATS['shortcodes_removed'] += dropped
 
