@@ -1,0 +1,11 @@
+---
+import AgenoPage from '../../layouts/AgenoPage.astro';
+import pages from '../../data/ageno/pages.json';
+
+const home = pages.find((p) => p.slug === 'strona-glowna');
+if (!home) throw new Error('ageno: brak strony strona-glowna w src/data/ageno/pages.json');
+---
+<AgenoPage title={home.title}>
+  {!/<h1[\s>]/i.test(home.html) && <h1>{home.title}</h1>}
+  <article class="ageno-content" set:html={home.html} />
+</AgenoPage>
